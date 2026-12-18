@@ -1,0 +1,1749 @@
+/* ==========================================================================
+   JULIANA CÂMARA BASTOS | REABILITAÇÃO EM FONOAUDIOLOGIA
+   Folha de estilos autoral — mobile first, grid editorial, alto contraste AA
+   ========================================================================== */
+
+:root {
+  /* Paleta derivada do logotipo real, adaptada para leitura madura e clínica */
+  --cor-fundo: #f7f4ee;          /* Linho quente (nunca branco puro) */
+  --cor-fundo-pedra: #edebe3;    /* Pedra suave para alternância de ritmo */
+  --cor-fundo-salvia: #e7efea;   /* Sálvia pálido (derivado do #84C8B9 da logo) */
+  --cor-fundo-profundo: #173230; /* Verde-petróleo profundo (seção de docência) */
+
+  --cor-texto: #1e2826;          /* Grafite botânico (nunca preto puro, contraste ~13.7:1) */
+  --cor-texto-suave: #4a5955;    /* Cinza-esverdeado secundário (contraste ~6.6:1) */
+  --cor-texto-claro: #f4f1ea;    /* Marfim quente sobre fundo profundo */
+  --cor-texto-claro-suave: #c9d7d4; /* Contraste ~9.4:1 sobre #173230 */
+
+  /* Cores de acento raras e intencionais, extraídas do logotipo (#2AA79F e #F279AF) */
+  --cor-acento: #196f69;         /* Verde-petróleo clínico (AA sobre linho e com texto marfim) */
+  --cor-acento-hover: #125651;
+  --cor-acento-claro: #84c8b9;   /* Sálvia luminoso apenas sobre fundo escuro */
+  --cor-acento-rosa: #9f3f69;    /* Rosa antigo contido, usado com parcimônia (AA ~6.3:1) */
+
+  /* Linhas e bordas sutis */
+  --cor-linha: rgba(30, 40, 38, 0.14);
+  --cor-linha-forte: rgba(30, 40, 38, 0.28);
+  --cor-linha-clara: rgba(244, 241, 234, 0.2);
+
+  /* Tipografia */
+  --fonte-titulo: "Fraunces", Georgia, "Times New Roman", serif;
+  --fonte-texto: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Medidas e ritmo */
+  --largura-max: 74rem;          /* ~1184px */
+  --margem-lateral: clamp(1.25rem, 4.5vw, 3rem);
+  --espaco-secao: clamp(4.25rem, 8.5vw, 7.75rem);
+  --raio-sutil: 3px;
+  --altura-header: 4.5rem;
+
+  /* Movimento mínimo e com propósito */
+  --transicao-suave: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   BASE E RESET EDITORIAL
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--altura-header) + 1rem);
+}
+
+body {
+  margin: 0;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte-texto);
+  font-size: clamp(1.03125rem, 0.98rem + 0.22vw, 1.125rem);
+  line-height: 1.68;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-weight: 500;
+  font-optical-sizing: auto;
+  color: inherit;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  max-width: 66ch;
+}
+
+p + p {
+  margin-top: 1.15em;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* Foco visível de alto contraste para navegação por teclado */
+:focus-visible {
+  outline: 2px solid var(--cor-acento);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.secao-profunda :focus-visible {
+  outline-color: var(--cor-acento-claro);
+}
+
+.pular-conteudo {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 1000;
+  padding: 0.75rem 1.25rem;
+  background: var(--cor-acento);
+  color: var(--cor-texto-claro);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.pular-conteudo:focus {
+  left: 0.75rem;
+}
+
+/* Container central */
+.container {
+  width: min(100% - (var(--margem-lateral) * 2), var(--largura-max));
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   ELEMENTOS TIPOGRÁFICOS E COMPONENTES RECORRENTES
+   ========================================================================== */
+
+.eyebrow {
+  margin-bottom: 0.9rem;
+  font-family: var(--fonte-texto);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--cor-acento);
+}
+
+.eyebrow-rosa {
+  color: var(--cor-acento-rosa);
+}
+
+.eyebrow-claro {
+  color: var(--cor-acento-claro);
+}
+
+.secao {
+  padding-block: var(--espaco-secao);
+}
+
+.secao-linho {
+  background-color: var(--cor-fundo);
+}
+
+.secao-pedra {
+  background-color: var(--cor-fundo-pedra);
+}
+
+.secao-salvia {
+  background-color: var(--cor-fundo-salvia);
+}
+
+.secao-profunda {
+  background-color: var(--cor-fundo-profundo);
+  color: var(--cor-texto-claro);
+}
+
+h2 {
+  font-size: clamp(1.85rem, 1.35rem + 2.1vw, 2.85rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: clamp(1.25rem, 1.12rem + 0.55vw, 1.55rem);
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+}
+
+.icone-fino {
+  flex-shrink: 0;
+}
+
+/* Botão principal: sólido, sereno, sem brilho ou sombra pesada */
+.btn-principal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.95rem 1.55rem;
+  background-color: var(--cor-acento);
+  color: var(--cor-texto-claro);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+  letter-spacing: 0.005em;
+  border-radius: var(--raio-sutil);
+  border: 1px solid transparent;
+  font-variant-numeric: lining-nums tabular-nums;
+  transition: background-color var(--transicao-suave), transform var(--transicao-suave);
+}
+
+.btn-principal:hover {
+  background-color: var(--cor-acento-hover);
+}
+
+.btn-principal:active {
+  transform: translateY(1px);
+}
+
+/* Link editorial secundário (texto com sublinhado fino, nunca botão) */
+.link-editorial {
+  display: inline-block;
+  padding-block: 0.25rem;
+  color: var(--cor-texto);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.98rem;
+  border-bottom: 1px solid var(--cor-linha-forte);
+  background: none;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  cursor: pointer;
+  transition: color var(--transicao-suave), border-color var(--transicao-suave);
+}
+
+.link-editorial:hover {
+  color: var(--cor-acento);
+  border-bottom-color: var(--cor-acento);
+}
+
+.link-editorial-claro {
+  color: var(--cor-texto-claro);
+  border-bottom-color: rgba(244, 241, 234, 0.45);
+}
+
+.link-editorial-claro:hover {
+  color: var(--cor-acento-claro);
+  border-bottom-color: var(--cor-acento-claro);
+}
+
+/* Marcador discreto para itens que aguardam confirmação da cliente */
+.marcador-editar {
+  font-size: 0.88em;
+  color: var(--cor-acento-rosa);
+  font-style: italic;
+}
+
+.secao-profunda .marcador-editar {
+  color: var(--cor-acento-claro);
+}
+
+/* ==========================================================================
+   PLACEHOLDERS EDITORIAIS DE FOTOGRAFIA (neutros e proporcionais)
+   Quando as fotos finais chegarem, usar .foto-real dentro do <figure>.
+   ========================================================================== */
+
+.foto-real {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.foto-placeholder {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  width: 100%;
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  background-color: #e4e1d7;
+  border: 1px solid rgba(30, 40, 38, 0.16);
+  color: var(--cor-texto);
+  overflow: hidden;
+}
+
+/* Textura sutil de papel/grade arquitetônica no placeholder */
+.foto-placeholder::before {
+  content: "";
+  position: absolute;
+  inset: 0.7rem;
+  border: 1px dashed rgba(30, 40, 38, 0.16);
+  pointer-events: none;
+}
+
+.foto-placeholder-abertura {
+  aspect-ratio: 4 / 5;
+  background-color: #e2dfd4;
+}
+
+.foto-placeholder-contexto {
+  aspect-ratio: 4 / 5;
+  background-color: #e5e2d8;
+}
+
+.foto-placeholder-video {
+  aspect-ratio: 16 / 9;
+  background-color: #d9e4dd;
+  border-color: rgba(25, 111, 105, 0.22);
+}
+
+.foto-placeholder-escuro {
+  background-color: #1f3e3c;
+  border-color: rgba(244, 241, 234, 0.18);
+  color: var(--cor-texto-claro);
+}
+
+.foto-placeholder-escuro::before {
+  border-color: rgba(244, 241, 234, 0.18);
+}
+
+.foto-prop-16-10 {
+  aspect-ratio: 16 / 10;
+}
+
+.foto-prop-4-3 {
+  aspect-ratio: 4 / 3;
+}
+
+.foto-prop {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-variant-numeric: lining-nums;
+  color: var(--cor-texto-suave);
+}
+
+.foto-placeholder-escuro .foto-prop,
+.foto-placeholder-escuro .foto-arquivo {
+  color: var(--cor-texto-claro-suave);
+}
+
+.foto-instrucao {
+  position: relative;
+  z-index: 1;
+  max-width: 34ch;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--cor-texto-suave);
+}
+
+.foto-instrucao strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: var(--fonte-titulo);
+  font-weight: 500;
+  font-size: 1.15rem;
+  color: var(--cor-texto);
+}
+
+.foto-placeholder-escuro .foto-instrucao {
+  color: var(--cor-texto-claro-suave);
+}
+
+.foto-placeholder-escuro .foto-instrucao strong {
+  color: var(--cor-texto-claro);
+}
+
+.foto-arquivo {
+  position: relative;
+  z-index: 1;
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.78rem;
+  color: var(--cor-texto-suave);
+  word-break: break-word;
+}
+
+.legenda-foto {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--cor-texto-suave);
+}
+
+/* ==========================================================================
+   1. CABEÇALHO
+   ========================================================================== */
+
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background-color: var(--cor-fundo);
+  border-bottom: 1px solid var(--cor-linha);
+}
+
+.cabecalho-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: var(--altura-header);
+  padding-block: 0.6rem;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.marca-logo {
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.marca-texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.18;
+  min-width: 0;
+}
+
+.marca-nome {
+  font-family: var(--fonte-titulo);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--cor-texto);
+  white-space: nowrap;
+}
+
+.marca-meio {
+  display: none;
+}
+
+@media (min-width: 28rem) {
+  .marca-meio {
+    display: inline;
+  }
+}
+
+.marca-sub {
+  display: none;
+  font-size: 0.76rem;
+  color: var(--cor-texto-suave);
+  letter-spacing: 0.02em;
+}
+
+.nav-principal {
+  display: none;
+}
+
+.nav-lista {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-lista a {
+  position: relative;
+  text-decoration: none;
+  font-size: 0.95rem;
+  color: var(--cor-texto-suave);
+  padding-block: 0.25rem;
+  transition: color var(--transicao-suave);
+}
+
+.nav-lista a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--cor-acento);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transicao-suave);
+}
+
+.nav-lista a:hover,
+.nav-lista a:focus-visible {
+  color: var(--cor-texto);
+}
+
+.nav-lista a:hover::after {
+  transform: scaleX(1);
+}
+
+.cabecalho-acoes {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.btn-whats-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.46rem 0.65rem;
+  background-color: var(--cor-acento);
+  color: var(--cor-texto-claro);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: var(--raio-sutil);
+  transition: background-color var(--transicao-suave);
+}
+
+.btn-whats-header:hover {
+  background-color: var(--cor-acento-hover);
+}
+
+.btn-whats-label-desktop {
+  display: none;
+}
+
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.55rem;
+  background: transparent;
+  border: 1px solid var(--cor-linha-forte);
+  border-radius: var(--raio-sutil);
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+  transition: border-color var(--transicao-suave), color var(--transicao-suave);
+}
+
+.menu-toggle:hover {
+  border-color: var(--cor-acento);
+  color: var(--cor-acento);
+}
+
+.menu-toggle-texto {
+  display: none;
+}
+
+.menu-linhas {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 16px;
+}
+
+.menu-linhas span {
+  display: block;
+  height: 1.5px;
+  background-color: currentColor;
+  transition: transform var(--transicao-suave);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-linhas span:first-child {
+  transform: translateY(2.75px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-linhas span:last-child {
+  transform: translateY(-2.75px) rotate(-45deg);
+}
+
+.menu-mobile {
+  border-top: 1px solid var(--cor-linha);
+  background-color: var(--cor-fundo);
+}
+
+.menu-mobile-inner {
+  padding-block: 1.25rem 1.75rem;
+}
+
+.menu-mobile ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-mobile li {
+  border-bottom: 1px solid var(--cor-linha);
+}
+
+.menu-mobile a {
+  display: block;
+  padding-block: 0.9rem;
+  text-decoration: none;
+  font-family: var(--fonte-titulo);
+  font-size: 1.2rem;
+  color: var(--cor-texto);
+}
+
+.menu-mobile a:hover {
+  color: var(--cor-acento);
+}
+
+/* ==========================================================================
+   2. ABERTURA (HERO ASSIMÉTRICO COM SANGRIA À DIREITA)
+   No mobile: título -> foto logo abaixo -> apoio e CTAs
+   No desktop: 55% texto à esquerda, 45% foto vertical sangrando a borda direita
+   ========================================================================== */
+
+.abertura {
+  background-color: var(--cor-fundo);
+  padding-top: clamp(2.25rem, 4.5vw, 4rem);
+  padding-bottom: clamp(3.5rem, 6vw, 5.25rem);
+}
+
+.abertura-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.85rem;
+}
+
+.abertura-cabeca,
+.abertura-corpo {
+  width: min(100% - (var(--margem-lateral) * 2), var(--largura-max));
+  margin-inline: auto;
+}
+
+.abertura-cabeca {
+  order: 1;
+}
+
+.abertura-foto-wrap {
+  order: 2;
+  margin: 0;
+  width: min(100% - (var(--margem-lateral) * 2), 26rem);
+  margin-inline: auto;
+}
+
+.abertura-corpo {
+  order: 3;
+}
+
+.abertura h1 {
+  font-size: clamp(2.1rem, 1.35rem + 3.2vw, 3.65rem);
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  max-width: 17ch;
+}
+
+.abertura-apoio {
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.22rem);
+  line-height: 1.62;
+  color: var(--cor-texto-suave);
+  max-width: 48ch;
+}
+
+.abertura-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem 1.85rem;
+  margin-top: 2rem;
+}
+
+/* Revelação lenta e sutil apenas na imagem da abertura */
+.abertura-foto-wrap .foto-placeholder,
+.abertura-foto-wrap .foto-abertura {
+  animation: revelarFoto 950ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes revelarFoto {
+  from {
+    opacity: 0;
+    transform: scale(1.025);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==========================================================================
+   3. "TALVEZ VOCÊ ESTEJA PERCEBENDO..."
+   Lista editorial pura: tipografia grande, fios finos e respiro. Sem cards nem ícones.
+   ========================================================================== */
+
+.sinais-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.sinais-intro h2 {
+  max-width: 18ch;
+}
+
+.lista-sinais {
+  list-style: none;
+  border-top: 1px solid var(--cor-linha-forte);
+}
+
+.lista-sinais li {
+  padding-block: clamp(1.25rem, 2.5vw, 1.9rem);
+  border-bottom: 1px solid var(--cor-linha);
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.3rem, 1rem + 1.25vw, 2.05rem);
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  color: var(--cor-texto);
+  max-width: 34ch;
+}
+
+.sinais-fechamento {
+  padding-top: 0.5rem;
+}
+
+.sinais-fechamento p {
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.2rem);
+  color: var(--cor-texto-suave);
+  max-width: 54ch;
+}
+
+/* ==========================================================================
+   4. QUEM É A JULIANA
+   Fatos tipográficos em escala irregular + narrativa em primeira pessoa + foto em contexto
+   ========================================================================== */
+
+.titulo-secao-amplo {
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.75rem);
+}
+
+.fatos-tipograficos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  padding-block: clamp(1.75rem, 3.5vw, 2.75rem);
+  border-top: 1px solid var(--cor-linha-forte);
+  border-bottom: 1px solid var(--cor-linha);
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.fato-destaque {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.fato-numero {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(4.25rem, 3rem + 5.5vw, 7.25rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums;
+  color: var(--cor-acento);
+}
+
+.fato-legenda {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--cor-texto);
+  max-width: 32ch;
+}
+
+.fatos-secundarios {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-content: end;
+}
+
+.fato-item {
+  padding-top: 1rem;
+  border-top: 1px solid var(--cor-linha);
+}
+
+.fato-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--cor-texto);
+}
+
+.fato-nota {
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+  color: var(--cor-texto-suave);
+  max-width: 44ch;
+}
+
+.sobre-narrativa-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.sobre-texto p {
+  color: var(--cor-texto);
+}
+
+.frase-posicionamento {
+  margin: clamp(2rem, 4vw, 3rem) 0;
+  padding-left: clamp(1.25rem, 3vw, 2rem);
+  border-left: 2px solid var(--cor-acento);
+}
+
+.frase-posicionamento p {
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-size: clamp(1.35rem, 1.1rem + 0.95vw, 1.85rem);
+  line-height: 1.34;
+  letter-spacing: -0.012em;
+  color: var(--cor-texto);
+  max-width: 34ch;
+}
+
+.metodos-editorial {
+  margin: 2rem 0 0;
+  border-top: 1px solid var(--cor-linha);
+}
+
+.metodo-linha {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.35rem;
+  padding-block: 1.15rem;
+  border-bottom: 1px solid var(--cor-linha);
+}
+
+.metodo-linha dt {
+  font-family: var(--fonte-titulo);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--cor-acento);
+}
+
+.metodo-linha dd {
+  margin: 0;
+  color: var(--cor-texto-suave);
+  max-width: 54ch;
+}
+
+.sobre-foto {
+  margin: 0;
+}
+
+/* ==========================================================================
+   5. COMO FUNCIONA (TRAJETO CONTÍNUO EM 4 MOMENTOS, DESTAQUE PARA DEVOLUTIVA)
+   ========================================================================== */
+
+.cabecalho-secao-estreito {
+  max-width: 44rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.subtitulo-secao {
+  margin-top: 1rem;
+  color: var(--cor-texto-suave);
+  max-width: 56ch;
+}
+
+.trajeto {
+  position: relative;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-left: 1.75rem;
+}
+
+/* Linha contínua vertical que une os quatro momentos */
+.trajeto::before {
+  content: "";
+  position: absolute;
+  left: 0.35rem;
+  top: 0.65rem;
+  bottom: 0.65rem;
+  width: 1px;
+  background-color: var(--cor-acento);
+  opacity: 0.45;
+}
+
+.trajeto-etapa {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.45rem;
+  padding-block: clamp(1.5rem, 3vw, 2.25rem);
+  border-bottom: 1px solid var(--cor-linha);
+}
+
+.trajeto-etapa:last-child {
+  border-bottom: 0;
+}
+
+/* Pequeno ponto estrutural na linha contínua */
+.trajeto-etapa::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.75rem + 0.35rem - 4px);
+  top: clamp(1.95rem, 3.4vw, 2.7rem);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--cor-fundo-pedra);
+  border: 1.5px solid var(--cor-acento);
+}
+
+.trajeto-marco {
+  font-family: var(--fonte-titulo);
+  font-size: 0.95rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0.06em;
+  color: var(--cor-acento);
+}
+
+.trajeto-conteudo h3 {
+  margin-bottom: 0.55rem;
+}
+
+.trajeto-conteudo p {
+  color: var(--cor-texto-suave);
+  max-width: 58ch;
+}
+
+/* Destaque editorial para o momento da Devolutiva */
+.trajeto-destaque {
+  margin-block: 0.5rem;
+  padding: clamp(1.65rem, 3.5vw, 2.6rem);
+  padding-left: clamp(1.5rem, 3.2vw, 2.5rem);
+  background-color: var(--cor-fundo-salvia);
+  border-left: 3px solid var(--cor-acento);
+  border-bottom: 0;
+}
+
+.trajeto-destaque::before {
+  left: calc(-1.75rem + 0.35rem - 4px - 3px);
+  background-color: var(--cor-acento);
+}
+
+.trajeto-selo {
+  margin-bottom: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cor-acento-rosa);
+}
+
+.trajeto-destaque .trajeto-conteudo p:not(.trajeto-selo) {
+  color: var(--cor-texto);
+}
+
+/* ==========================================================================
+   6. O QUE EU ATENDO (TABELA / ÍNDICE EDITORIAL AGRUPADO POR FASE)
+   ========================================================================== */
+
+.atendimento-topo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  align-items: end;
+}
+
+.atendimento-intro {
+  color: var(--cor-texto-suave);
+  max-width: 50ch;
+}
+
+.tabela-editorial {
+  border-top: 1px solid var(--cor-linha-forte);
+}
+
+.grupo-fase {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  padding-block: clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--cor-linha);
+}
+
+.grupo-fase-sub {
+  margin-top: 0.35rem;
+  font-size: 0.94rem;
+  color: var(--cor-texto-suave);
+}
+
+.grupo-fase-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.grupo-fase-lista li {
+  position: relative;
+  padding: 0.85rem 0 0.85rem 1.25rem;
+  border-bottom: 1px solid rgba(30, 40, 38, 0.08);
+  color: var(--cor-texto);
+  max-width: 60ch;
+}
+
+.grupo-fase-lista li:first-child {
+  padding-top: 0.15rem;
+}
+
+.grupo-fase-lista li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Traço horizontal fino minimalista, sem ícones ou checks */
+.grupo-fase-lista li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.55rem;
+  width: 0.55rem;
+  height: 1px;
+  background-color: var(--cor-acento);
+}
+
+.grupo-fase-lista li:first-child::before {
+  top: 0.85rem;
+}
+
+/* ==========================================================================
+   7. A FAMÍLIA FAZ PARTE (BLOCO ÍNTIMO COM VÍDEO CURTO)
+   ========================================================================== */
+
+.familia-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 5vw, 4.25rem);
+  align-items: center;
+}
+
+.familia-texto h2 {
+  margin-bottom: 1.35rem;
+  max-width: 18ch;
+}
+
+.familia-texto p {
+  color: var(--cor-texto);
+}
+
+.familia-video {
+  margin: 0;
+}
+
+.video-real {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #173230;
+}
+
+/* ==========================================================================
+   8. QUEM FORMA FONOAUDIÓLOGOS (AUTORIDADE EM FUNDO PROFUNDO)
+   ========================================================================== */
+
+.docencia-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.docencia-texto h2 {
+  margin-bottom: 1.5rem;
+  max-width: 22ch;
+}
+
+.docencia-texto p {
+  color: var(--cor-texto-claro-suave);
+}
+
+.docencia-marcos {
+  list-style: none;
+  margin-top: 2rem;
+  border-top: 1px solid var(--cor-linha-clara);
+}
+
+.docencia-marcos li {
+  padding-block: 0.85rem;
+  border-bottom: 1px solid var(--cor-linha-clara);
+  color: var(--cor-texto-claro);
+  font-size: 0.98rem;
+}
+
+.docencia-link-bloco {
+  margin-top: 2rem;
+  font-size: 0.94rem;
+  color: var(--cor-texto-claro-suave);
+}
+
+.docencia-fotos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.docencia-foto-principal,
+.docencia-foto-detalhe {
+  margin: 0;
+}
+
+/* ==========================================================================
+   9. DEPOIMENTOS (ESTILOS PRONTOS PARA QUANDO HOUVER AUTORIZAÇÃO POR ESCRITO)
+   ========================================================================== */
+
+.depoimentos-assimetricos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+}
+
+.depoimento {
+  margin: 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--cor-linha-forte);
+}
+
+.depoimento blockquote {
+  margin: 0;
+}
+
+.depoimento-principal blockquote p {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+  line-height: 1.38;
+}
+
+.depoimento figcaption {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+}
+
+.depoimentos-coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* ==========================================================================
+   10. DÚVIDAS FREQUENTES (ACORDEÃO LIMPO EM DUAS COLUNAS ASSIMÉTRICAS)
+   ========================================================================== */
+
+.duvidas-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.duvidas-nota {
+  margin-top: 1rem;
+  color: var(--cor-texto-suave);
+  max-width: 34ch;
+}
+
+.acordeao {
+  border-top: 1px solid var(--cor-linha-forte);
+}
+
+.acordeao-item {
+  border-bottom: 1px solid var(--cor-linha);
+}
+
+.acordeao-item h3 {
+  font-family: var(--fonte-texto);
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.acordeao-botao {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.35rem;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.12rem, 1.02rem + 0.45vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--cor-texto);
+  transition: color var(--transicao-suave);
+}
+
+.acordeao-botao:hover {
+  color: var(--cor-acento);
+}
+
+/* Indicador geométrico minimalista (+ / -) feito com duas linhas de 1.5px */
+.acordeao-sinal {
+  position: relative;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.acordeao-sinal::before,
+.acordeao-sinal::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--cor-acento);
+  transition: transform var(--transicao-suave), opacity var(--transicao-suave);
+}
+
+.acordeao-sinal::after {
+  transform: rotate(90deg);
+}
+
+.acordeao-botao[aria-expanded="true"] .acordeao-sinal::after {
+  transform: rotate(0deg);
+  opacity: 0;
+}
+
+.acordeao-painel {
+  overflow: hidden;
+}
+
+.acordeao-conteudo {
+  padding-bottom: 1.5rem;
+  padding-right: clamp(0rem, 4vw, 3rem);
+  color: var(--cor-texto-suave);
+}
+
+/* ==========================================================================
+   11. CONSULTÓRIO E CONTATO
+   ========================================================================== */
+
+.contato-convite {
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--cor-linha-forte);
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.contato-convite h2 {
+  max-width: 24ch;
+}
+
+.contato-cta-grupo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem 2rem;
+  margin-top: 2rem;
+}
+
+.contato-arquitetura {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.25rem, 4.5vw, 4rem);
+  align-items: start;
+}
+
+.contato-foto {
+  margin: 0 0 2rem;
+}
+
+.contato-dados {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+}
+
+.contato-dado {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--cor-linha);
+}
+
+.contato-dado dt {
+  margin-bottom: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cor-acento);
+}
+
+.contato-dado dd {
+  margin: 0;
+  color: var(--cor-texto);
+  font-variant-numeric: lining-nums;
+}
+
+.contato-dado a {
+  text-decoration: none;
+  border-bottom: 1px solid var(--cor-linha-forte);
+  transition: color var(--transicao-suave), border-color var(--transicao-suave);
+}
+
+.contato-dado a:hover {
+  color: var(--cor-acento);
+  border-bottom-color: var(--cor-acento);
+}
+
+.mapa-container {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  width: 100%;
+  min-height: 21rem;
+  background-color: #e2dfd5;
+  border: 1px solid var(--cor-linha-forte);
+  overflow: hidden;
+}
+
+.mapa-container iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.mapa-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 21rem;
+  padding: 2rem;
+  color: var(--cor-texto-suave);
+}
+
+.mapa-link-externo {
+  margin-top: 0.85rem;
+}
+
+/* ==========================================================================
+   12. RODAPÉ
+   ========================================================================== */
+
+.rodape {
+  background-color: var(--cor-fundo);
+  border-top: 1px solid var(--cor-linha);
+  padding-block: clamp(2.75rem, 5vw, 4rem) clamp(5.25rem, 7vw, 3.25rem);
+}
+
+.rodape-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--cor-linha);
+}
+
+.rodape-identidade {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.rodape-logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.rodape-nome {
+  font-family: var(--fonte-titulo);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--cor-texto);
+}
+
+.rodape-registro {
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+  font-variant-numeric: lining-nums;
+}
+
+.rodape-endereco {
+  font-size: 0.94rem;
+  color: var(--cor-texto-suave);
+  font-variant-numeric: lining-nums;
+}
+
+.rodape-endereco p + p {
+  margin-top: 0.35rem;
+}
+
+.rodape-endereco a {
+  text-decoration: none;
+  border-bottom: 1px solid var(--cor-linha);
+}
+
+.rodape-endereco a:hover {
+  color: var(--cor-acento);
+  border-bottom-color: var(--cor-acento);
+}
+
+.rodape-base {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 1.5rem;
+}
+
+.rodape-lgpd {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--cor-texto-suave);
+  max-width: 72ch;
+}
+
+.rodape-credito {
+  font-size: 0.84rem;
+  color: var(--cor-texto-suave);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   ELEMENTO FIXO NO MOBILE (APARECE SOMENTE APÓS A ABERTURA)
+   ========================================================================== */
+
+.whats-flutuante-mobile {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.1rem;
+  background-color: var(--cor-acento);
+  color: var(--cor-texto-claro);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid rgba(247, 244, 238, 0.25);
+  box-shadow: 0 6px 18px rgba(23, 50, 48, 0.22);
+  opacity: 0;
+  transform: translateY(1rem);
+  pointer-events: none;
+  transition: opacity var(--transicao-suave), transform var(--transicao-suave), background-color var(--transicao-suave);
+}
+
+.whats-flutuante-mobile.visivel {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.whats-flutuante-mobile:hover {
+  background-color: var(--cor-acento-hover);
+}
+
+/* ==========================================================================
+   MEDIA QUERIES — TABLET E DESKTOP (768px, 900px, 1280px, 1440px)
+   ========================================================================== */
+
+@media (min-width: 48rem) {
+  .marca {
+    gap: 0.65rem;
+  }
+
+  .marca-logo {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .marca-sub {
+    display: block;
+  }
+
+  .marca-nome {
+    font-size: 1.05rem;
+  }
+
+  .menu-toggle-texto {
+    display: inline;
+  }
+
+  .btn-whats-label-desktop {
+    display: inline;
+  }
+
+  .btn-whats-label-mobile {
+    display: none;
+  }
+
+  .btn-whats-header {
+    gap: 0.45rem;
+    padding: 0.58rem 1.05rem;
+    font-size: 0.875rem;
+  }
+
+  .sinais-layout {
+    grid-template-columns: 5fr 7fr;
+    align-items: start;
+  }
+
+  .sinais-fechamento {
+    grid-column: 2;
+  }
+
+  .fatos-tipograficos {
+    grid-template-columns: 5fr 7fr;
+    gap: 3.5rem;
+    align-items: end;
+  }
+
+  .fatos-secundarios {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .metodo-linha {
+    grid-template-columns: 13rem 1fr;
+    gap: 1.5rem;
+  }
+
+  .grupo-fase {
+    grid-template-columns: 4.5fr 7.5fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .contato-dados {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 2rem;
+  }
+
+  .rodape {
+    padding-bottom: 3rem;
+  }
+
+  .rodape-grid {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  .rodape-endereco {
+    text-align: right;
+  }
+
+  .rodape-base {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  /* No tablet e desktop, o botão de WhatsApp já está visível no cabeçalho fixo */
+  .whats-flutuante-mobile {
+    display: none;
+  }
+}
+
+@media (min-width: 56.25rem) {
+  .nav-principal {
+    display: block;
+  }
+
+  .menu-toggle,
+  .menu-mobile {
+    display: none !important;
+  }
+
+  /* ABERTURA DESKTOP: texto ~55% à esquerda alinhado ao grid; foto ~45% sangrando a borda direita */
+  .abertura {
+    padding-block: 0;
+  }
+
+  .abertura-grid {
+    grid-template-columns:
+      minmax(var(--margem-lateral), calc((100% - var(--largura-max)) / 2))
+      minmax(0, 1.18fr)
+      minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 0;
+    row-gap: 1.75rem;
+    align-items: start;
+  }
+
+  .abertura-cabeca,
+  .abertura-corpo {
+    width: auto;
+    margin-inline: 0;
+    grid-column: 2;
+    padding-right: clamp(2rem, 4.5vw, 4.75rem);
+  }
+
+  .abertura-cabeca {
+    order: unset;
+    grid-row: 1;
+    padding-top: clamp(4.25rem, 7.5vw, 6.75rem);
+  }
+
+  .abertura-corpo {
+    order: unset;
+    grid-row: 2;
+    padding-bottom: clamp(4.25rem, 7.5vw, 6.75rem);
+  }
+
+  .abertura-foto-wrap {
+    order: unset;
+    grid-column: 3;
+    grid-row: 1 / 3;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+  }
+
+  .abertura-foto-wrap .foto-placeholder-abertura {
+    height: 100%;
+    min-height: 36rem;
+    aspect-ratio: auto;
+    border-right: 0;
+    border-top: 0;
+  }
+
+  .sobre-narrativa-grid {
+    grid-template-columns: 7fr 5fr;
+    gap: clamp(3rem, 6vw, 6rem);
+  }
+
+  .sobre-foto {
+    position: sticky;
+    top: calc(var(--altura-header) + 2rem);
+  }
+
+  .trajeto {
+    padding-left: 2.75rem;
+  }
+
+  .trajeto::before {
+    left: 0.45rem;
+  }
+
+  .trajeto-etapa {
+    grid-template-columns: 5rem 1fr;
+    gap: 1.5rem;
+    align-items: baseline;
+  }
+
+  .trajeto-etapa::before {
+    left: calc(-2.75rem + 0.45rem - 4px);
+  }
+
+  .trajeto-destaque::before {
+    left: calc(-2.75rem + 0.45rem - 4px - 3px);
+  }
+
+  .atendimento-topo {
+    grid-template-columns: 5fr 7fr;
+    gap: 2.5rem;
+  }
+
+  .familia-grid {
+    grid-template-columns: 5.5fr 6.5fr;
+  }
+
+  .docencia-grid {
+    grid-template-columns: 6fr 6fr;
+    align-items: center;
+  }
+
+  .docencia-foto-detalhe {
+    width: 72%;
+    margin-left: auto;
+  }
+
+  .depoimentos-assimetricos {
+    grid-template-columns: 7fr 5fr;
+    gap: 4rem;
+  }
+
+  .duvidas-grid {
+    grid-template-columns: 4.5fr 7.5fr;
+  }
+
+  .duvidas-lateral {
+    position: sticky;
+    top: calc(var(--altura-header) + 2rem);
+  }
+
+  .contato-arquitetura {
+    grid-template-columns: 5.5fr 6.5fr;
+    align-items: stretch;
+  }
+
+  .contato-mapa-bloco {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mapa-container {
+    flex: 1;
+    min-height: 29rem;
+  }
+}
+
+/* ==========================================================================
+   RESPEITO À PREFERÊNCIA DE MOVIMENTO REDUZIDO
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
